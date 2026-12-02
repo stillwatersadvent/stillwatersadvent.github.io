@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>The Still Waters — Advent Calendar 2026</title>
+    <meta name="description" content="Twenty-five days of Scripture and reflection for Advent 2026, from The Still Waters. A door a day, December 1–25, King James Version." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button { min-height: 2.25rem; }
+      :root {
+        --bg: #f4f1e8; --surface: #fffdf7; --surface-2: #ece7d8;
+        --ink: #1d2a33; --ink-soft: #4c5b64; --line: #d8d0bc;
+        --water: #17384d; --water-deep: #0f2839;
+        --gold: #a97f2f; --gold-bright: #c9a24d; --gold-soft: #f0e3c2;
+        --shadow: 0 10px 30px rgba(23, 56, 77, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1b26; --surface: #142938; --surface-2: #1a3447;
+          --ink: #ece5d3; --ink-soft: #b3bfc4; --line: #2e4a5e;
+          --water: #dce9f0; --water-deep: #0a1824;
+          --gold: #d9b45f; --gold-bright: #e3c87e; --gold-soft: #2c3e2a;
+          --shadow: 0 10px 30px rgba(0,0,0,.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Public Sans", system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.55; }
+      :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; border-radius: 4px; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 18px 18px 40px; }
+      .back { display: inline-block; margin-bottom: 12px; color: var(--gold); font-weight: 600; text-decoration: none; font-size: .92rem; }
+      .back:hover { text-decoration: underline; }
+      header.page { text-align: center; margin: 2px 0 18px; }
+      header.page .kicker { color: var(--gold); font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: .75rem; }
+      header.page h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2rem, 5.5vw, 3rem); margin: 6px 0 4px; color: var(--water); }
+      @media (prefers-color-scheme: dark) { header.page h1 { color: var(--ink); } }
+      header.page p { color: var(--ink-soft); max-width: 600px; margin: 0 auto; }
+      figure.hero { margin: 0 0 18px; }
+      figure.hero img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: var(--shadow); aspect-ratio: 3 / 2; object-fit: cover; }
+      .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      .door {
+        font: inherit; text-align: left; cursor: pointer;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 12px 12px 10px; min-height: 118px;
+        display: flex; flex-direction: column; gap: 2px;
+        transition: transform .15s ease, border-color .15s ease;
+      }
+      .door:hover { border-color: var(--gold-bright); transform: translateY(-2px); }
+      .door .num { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--water); }
+      @media (prefers-color-scheme: dark) { .door .num { color: var(--ink); } }
+      .door .dow { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+      .door.is-christmas { background: var(--water-deep); border-color: var(--water-deep); }
+      .door.is-christmas .num { color: #f4ecd7; }
+      .door.is-christmas .dow { color: var(--gold-bright); }
+      .door.is-open { box-shadow: inset 0 0 0 2px var(--gold-bright); }
+      .door.is-open .num::after { content: " ✓"; font-size: 1.1rem; color: var(--gold); }
+      .door.is-locked { opacity: .6; cursor: not-allowed; background: var(--surface-2); border-style: dashed; }
+      .door.is-locked:hover { transform: none; border-color: var(--line); }
+      .door.is-locked .num { color: var(--ink-soft); }
+      .door .lock-note { font-size: .78rem; color: var(--ink-soft); margin-top: auto; padding-top: 6px; line-height: 1.35; }
+      .door[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--gold-bright), var(--shadow); }
+      .detail { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold-bright); border-radius: 12px; padding: 26px 26px 22px; box-shadow: var(--shadow); }
+      .detail[hidden] { display: none; }
+      .detail .dayhead { margin: 0 0 4px; color: var(--gold); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; }
+      .detail h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.9rem; margin: 0 0 14px; color: var(--water); }
+      @media (prefers-color-scheme: dark) { .detail h2 { color: var(--ink); } }
+      .verse { border-left: 3px solid var(--gold-bright); padding: 4px 0 4px 16px; margin: 0 0 16px; }
+      .verse p { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; font-style: italic; line-height: 1.4; margin: 0 0 4px; }
+      .verse cite { font-style: normal; font-size: .88rem; font-weight: 700; color: var(--ink-soft); }
+      .detail .reflection { margin: 0; max-width: 640px; }
+      footer.page { margin-top: 30px; text-align: center; color: var(--ink-soft); font-size: .9rem; }
+      footer.page a { color: var(--gold); font-weight: 600; text-decoration: none; }
+      footer.page a:hover { text-decoration: underline; }
+      @media (max-width: 760px) {
+        .grid { grid-template-columns: repeat(3, 1fr); }
+        .door { min-height: 108px; padding: 10px; }
+        .door .num { font-size: 1.7rem; }
+        .detail { padding: 20px 18px 18px; }
+        .wrap { padding-top: 12px; }
+      }
+      @media (max-width: 380px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" href="index.html">← Both Advent calendars</a>
+      <header class="page">
+        <div class="kicker">The Still Waters</div>
+        <h1>Advent 2026</h1>
+        <p>Twenty-five days of Scripture and reflection — Hope, Peace, Joy, and Love — from the promise to the manger. Each door opens on its day and stays open. Verses are from the King James Version.</p>
+      </header>
+
+      <figure class="hero">
+        <img src="still-waters-advent-preview.jpg" alt="Painting of the nativity: Mary and Joseph kneeling in prayer beside the baby Jesus in a straw-filled manger, sheep resting nearby, and the star shining bright over the stable" width="1920" height="1280" />
+      </figure>
+
+      <div class="grid" id="grid"></div>
+
+      <article class="detail" id="detail" aria-live="polite" hidden></article>
+
+      <footer class="page">
+        <p>Daily Advent posts on <a href="https://www.facebook.com/profile.php?id=100064468038667">The Still Waters Facebook Page</a> · <a href="rj.html">RJ's Happy Cow Ranch Advent →</a></p>
+        <p>© 2026 The Still Waters</p>
+      </footer>
+    </main>
+
+    <script>
+      var DAYS = [
+        { d: 1, dow: "Tuesday", week: "Hope", title: "The Child Is Promised",
+          ref: "Isaiah 9:6",
+          verse: "For unto us a child is born, unto us a son is given… and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.",
+          text: "Advent starts long before Bethlehem — it starts with a promise spoken into a dark time. God did not say help might come. He said a child would. The first candle is hope, and hope here is not a wish; it is a word God gave and kept." },
+        { d: 2, dow: "Wednesday", week: "Hope", title: "A Great Light in Darkness",
+          ref: "Isaiah 9:2",
+          verse: "The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined.",
+          text: "Isaiah wrote to people who knew about darkness firsthand. Notice the order: the light shines on them before anything about them changes. Christmas is not God rewarding people who found their way — it is light coming to people who couldn't." },
+        { d: 3, dow: "Thursday", week: "Hope", title: "Bethlehem, Small and Chosen",
+          ref: "Micah 5:2",
+          verse: "But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel.",
+          text: "Seven hundred years before the birth, Micah named the town — and it was nobody's idea of an important place. God has a habit of starting big things in small towns, with people the world walks past." },
+        { d: 4, dow: "Friday", week: "Hope", title: "Prepare the Way",
+          ref: "Isaiah 40:3",
+          verse: "The voice of him that crieth in the wilderness, Prepare ye the way of the LORD, make straight in the desert a highway for our God.",
+          text: "Before Jesus ever preached, a voice had to cry out in the wilderness. John the Baptist would take up these very words. Preparation is part of the gift — Advent is the church doing on purpose what John did out loud: making room." },
+        { d: 5, dow: "Saturday", week: "Hope", title: "Gabriel Comes to Nazareth",
+          ref: "Luke 1:26–28",
+          verse: "And in the sixth month the angel Gabriel was sent from God unto a city of Galilee, named Nazareth, to a virgin espoused to a man whose name was Joseph.",
+          text: "The last day of Hope week, and the waiting starts to move. God's messenger doesn't go to the temple or the palace — he goes to an ordinary town and a young woman nobody had heard of. That is still how He tends to arrive." },
+        { d: 6, dow: "Sunday", week: "Peace", title: "Mary Says Yes",
+          ref: "Luke 1:38",
+          verse: "And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word.",
+          text: "The second candle is peace, and peace begins here — not with everything explained, but with surrender. Mary did not get a map; she got a word, and she trusted the One who spoke it. “Be it unto me” is one of the bravest prayers in the Bible." },
+        { d: 7, dow: "Monday", week: "Peace", title: "Mary Visits Elizabeth",
+          ref: "Luke 1:39–41",
+          verse: "And Mary arose in those days, and went into the hill country with haste… and entered into the house of Zacharias, and saluted Elisabeth.",
+          text: "Mary's first move after the angel leaves is toward somebody who would understand. The baby in Elizabeth's womb leapt at the sound of her voice. Good news is meant to be carried to people, not kept quiet at home." },
+        { d: 8, dow: "Tuesday", week: "Peace", title: "My Soul Magnifies the Lord",
+          ref: "Luke 1:46–47",
+          verse: "And Mary said, My soul doth magnify the Lord, and my spirit hath rejoiced in God my Saviour.",
+          text: "Mary's song — the Magnificat — is praise from a girl with every reason to be afraid. She sings about God lifting the humble and filling the hungry before any of it has visibly happened. That is faith with its eyes open." },
+        { d: 9, dow: "Wednesday", week: "Peace", title: "Joseph, a Just Man",
+          ref: "Matthew 1:19–20",
+          verse: "Then Joseph her husband, being a just man… while he thought on these things, behold, the angel of the Lord appeared unto him in a dream.",
+          text: "Joseph never speaks a recorded word in Scripture, but his character speaks plenty. Faced with a story he could not understand, he chose mercy first — and while he was still thinking it over, God met him in a dream." },
+        { d: 10, dow: "Thursday", week: "Peace", title: "You Shall Call His Name Jesus",
+          ref: "Matthew 1:21",
+          verse: "And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins.",
+          text: "The name was chosen before the child was born, and the name is a mission statement. Jesus — the Lord saves. Before there was a manger or a cross, God announced what this child had come to do." },
+        { d: 11, dow: "Friday", week: "Peace", title: "The Journey to Bethlehem",
+          ref: "Luke 2:4–5",
+          verse: "And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem… to be taxed with Mary his espoused wife, being great with child.",
+          text: "An emperor's census, a long road south, a baby due any day. Caesar thought he was counting taxpayers; without knowing it, he was moving a family exactly where prophecy said the child would be born." },
+        { d: 12, dow: "Saturday", week: "Peace", title: "No Room in the Inn",
+          ref: "Luke 2:7",
+          verse: "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.",
+          text: "The last day of Peace week ends at a full house and a feeding trough. The world had no room, so heaven took what was offered. It is worth asking, quietly, what room we have made — Advent is a good season for clearing some." },
+        { d: 13, dow: "Sunday", week: "Joy", title: "Born in a Manger",
+          ref: "Luke 2:12",
+          verse: "And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger.",
+          text: "The third candle is rose — joy breaking into the waiting. And God's sign to the shepherds is not thunder or armies; it is a baby in a trough where animals feed. The sign of the King is that anyone can come close. Nobody is turned away from a manger." },
+        { d: 14, dow: "Monday", week: "Joy", title: "Good Tidings to Shepherds",
+          ref: "Luke 2:8–10",
+          verse: "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.",
+          text: "The first people told were shepherds on the night shift — men too low in the world's eyes to be witnesses in court. God told them first. Great joy, the angel says, and for all people — starting, deliberately, with the ones nobody would have picked." },
+        { d: 15, dow: "Tuesday", week: "Joy", title: "Glory to God in the Highest",
+          ref: "Luke 2:13–14",
+          verse: "Glory to God in the highest, and on earth peace, good will toward men.",
+          text: "One angel becomes a multitude, and the night sky over a sheep field becomes a choir loft. Their song holds the whole season in two lines: glory going up to God, peace coming down to earth." },
+        { d: 16, dow: "Wednesday", week: "Joy", title: "The Shepherds Go and See",
+          ref: "Luke 2:15–16",
+          verse: "Let us now go even unto Bethlehem, and see this thing which is come to pass… And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.",
+          text: "The shepherds did not sit around discussing the angels. They went — with haste, Luke says — and then they told everybody. That is the pattern of the whole Gospel: hear it, go see it, spread it." },
+        { d: 17, dow: "Thursday", week: "Joy", title: "Mary Treasured These Things",
+          ref: "Luke 2:19",
+          verse: "But Mary kept all these things, and pondered them in her heart.",
+          text: "Between the shepherds' noise and the world's moving on, Mary does something quieter: she keeps it all and turns it over in her heart. Some things God gives us are not for posting or proclaiming right away. Some are for pondering." },
+        { d: 18, dow: "Friday", week: "Joy", title: "Simeon, Waiting for Consolation",
+          ref: "Luke 2:30–31",
+          verse: "For mine eyes have seen thy salvation, which thou hast prepared before the face of all people.",
+          text: "Old Simeon had waited his whole life on one promise: he would not die before seeing the Christ. When Mary and Joseph brought the baby to the temple, Simeon took him up in his arms and said, in effect — now I can go in peace. God keeps promises to people who wait." },
+        { d: 19, dow: "Saturday", week: "Joy", title: "Anna Gives Thanks",
+          ref: "Luke 2:36–38",
+          verse: "And she coming in that instant gave thanks likewise unto the Lord, and spake of him to all them that looked for redemption in Jerusalem.",
+          text: "Anna was a widow in her eighties who had spent decades in the temple, praying. The last day of Joy week belongs to her: a lifetime of quiet faithfulness, answered in one moment — and she spent the rest of it telling everyone who was still waiting." },
+        { d: 20, dow: "Sunday", week: "Love", title: "A Star in the East",
+          ref: "Matthew 2:1–2",
+          verse: "We have seen his star in the east, and are come to worship him.",
+          text: "The fourth candle is love, and Love week opens with strangers from far away. The Magi were foreigners, scholars, outsiders by every measure — and God put a star in their sky too. The child in Bethlehem was never only for one people." },
+        { d: 21, dow: "Monday", week: "Love", title: "Gold, Frankincense, and Myrrh",
+          ref: "Matthew 2:11",
+          verse: "And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him… they presented unto him gifts; gold, and frankincense, and myrrh.",
+          text: "Their gifts preach a sermon on their own: gold for a king, frankincense for worship, myrrh — used in burial — already pointing to the cross. The wise men brought what they had, and what they had told the truth about who he was." },
+        { d: 22, dow: "Tuesday", week: "Love", title: "The Flight to Egypt",
+          ref: "Matthew 2:13–14",
+          verse: "Arise, and take the young child and his mother, and flee into Egypt… And he arose, and took the young child and his mother by night, and departed into Egypt.",
+          text: "Love week does not skip the hard part. Herod's rage made refugees of the holy family before Jesus could walk, and Joseph obeyed in the middle of the night without argument. God was in the manger — and God was also on the road to Egypt." },
+        { d: 23, dow: "Wednesday", week: "Love", title: "The Word Became Flesh",
+          ref: "John 1:14",
+          verse: "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.",
+          text: "John tells the Christmas story without a manger or a star, and somehow tells it biggest of all. Dwelt among us — the word is really “pitched his tent among us.” God did not visit. He moved in." },
+        { d: 24, dow: "Thursday", week: "Love", title: "Christmas Eve — Unto You Is Born",
+          ref: "Luke 2:11",
+          verse: "For unto you is born this day in the city of David a Saviour, which is Christ the Lord.",
+          text: "Tonight the waiting ends. Hear the angel's grammar: unto you. Not unto the world in general, not unto better people — unto you, this day, a Saviour. Whatever this year has held, that word has your name on it." },
+        { d: 25, dow: "Friday", week: "Love", title: "Christmas Day — Emmanuel",
+          ref: "Matthew 1:23",
+          verse: "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us.",
+          text: "Merry Christmas. Twenty-five days of waiting land on two words: with us. Not God above us, not God against us — God with us, in a manger, in a small town, in whatever this year has been. The last door opens and He is here. He was always coming here." }
+      ];
+
+      var grid = document.getElementById("grid");
+      var detail = document.getElementById("detail");
+      var opened = {};
+      var current = null;
+
+      function chicagoToday() {
+        var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date());
+        var o = {};
+        parts.forEach(function (p) { o[p.type] = parseInt(p.value, 10); });
+        return o;
+      }
+      var t = chicagoToday();
+      var unlockedThrough = 0;
+      if (t.year === 2026 && t.month === 12) unlockedThrough = Math.min(t.day, 25);
+      else if (t.year > 2026 || (t.year === 2026 && t.month > 12)) unlockedThrough = 25;
+
+      DAYS.forEach(function (day) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var locked = day.d > unlockedThrough;
+        btn.className = "door" + (!locked && day.d === 25 ? " is-christmas" : "") + (locked ? " is-locked" : "");
+        btn.id = "door-" + day.d;
+        if (locked) {
+          btn.disabled = true;
+          btn.setAttribute("aria-disabled", "true");
+          btn.setAttribute("aria-label", "December " + day.d + " — sealed, opens December " + day.d);
+          btn.innerHTML =
+            '<span class="dow">Dec</span>' +
+            '<span class="num">' + day.d + "</span>" +
+            '<span class="lock-note">Sealed — Opens Dec ' + day.d + "</span>";
+        } else {
+          btn.setAttribute("aria-label", "December " + day.d + " — " + day.title);
+          btn.innerHTML =
+            '<span class="dow">' + day.dow + "</span>" +
+            '<span class="num">' + day.d + "</span>";
+          btn.addEventListener("click", function () { openDay(day.d, true); });
+        }
+        grid.appendChild(btn);
+      });
+
+      function openDay(d, scroll) {
+        if (d < 1 || d > unlockedThrough) return;
+        var day = DAYS[d - 1];
+        current = d;
+        opened[d] = true;
+        var doors = grid.children;
+        for (var i = 0; i < doors.length; i++) {
+          doors[i].classList.toggle("is-open", !!opened[i + 1]);
+          if (i + 1 === d) doors[i].setAttribute("aria-current", "true");
+          else doors[i].removeAttribute("aria-current");
+        }
+        detail.hidden = false;
+        detail.innerHTML =
+          '<p class="dayhead">Advent — Day ' + day.d + " of 25 · " + day.week + " Week</p>" +
+          "<h2>" + day.title + "</h2>" +
+          '<blockquote class="verse"><p>“' + day.verse + '”</p><cite>' + day.ref + " · KJV</cite></blockquote>" +
+          '<p class="reflection">' + day.text + "</p>";
+        if (scroll) detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      if (unlockedThrough > 0) {
+        openDay(unlockedThrough, false);
+      }
+    </script>
+  </body>
+</html>
