@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color with RJ — RJ's Happy Cow Ranch</title>
+<style>
+  :root{ --cream:#faf6e9; --ink:#22304a; --red:#b3402e; --line:#2b2b2b; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--cream); color:var(--ink);
+        font-family:Georgia,'Times New Roman',serif; text-align:center; }
+  header{ padding:20px 12px 4px; }
+  h1{ margin:0 0 4px; font-size:1.7rem; }
+  .sub{ margin:0 0 10px; font-size:1rem; }
+  .stage{ max-width:820px; margin:0 auto; padding:0 10px; }
+  svg{ width:100%; height:auto; background:#fff; border:3px solid var(--line);
+       border-radius:14px; touch-action:manipulation; }
+  .region{ fill:#ffffff; stroke:var(--line); stroke-width:6; stroke-linejoin:round;
+           stroke-linecap:round; cursor:pointer; }
+  .detail{ fill:none; stroke:var(--line); stroke-width:5; stroke-linecap:round;
+           pointer-events:none; }
+  .detail-fill{ fill:var(--line); pointer-events:none; }
+  .palette{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+            max-width:820px; margin:14px auto 4px; padding:0 10px; }
+  .swatch{ width:46px; height:46px; border-radius:50%; border:3px solid #fff;
+           box-shadow:0 0 0 2px #999; cursor:pointer; padding:0; }
+  .swatch.sel{ box-shadow:0 0 0 4px var(--ink); }
+  .row{ margin:12px 0 4px; }
+  button.act{ font:inherit; font-size:1rem; padding:9px 20px; border-radius:999px;
+              border:2px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; }
+  button.act:active{ background:var(--ink); color:#fff; }
+  .feedback{ max-width:640px; margin:18px auto 6px; padding:14px 16px; background:#fff;
+             border:2px solid var(--red); border-radius:12px; }
+  .feedback a{ color:var(--red); font-weight:bold; }
+  footer{ padding:8px 12px 26px; font-size:.95rem; }
+  footer a{ color:var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Color with RJ</h1>
+  <p class="sub">Pick a color, then tap a part of the picture to fill it. RJ is waiting under the apple tree.</p>
+</header>
+
+<div class="stage">
+<svg id="scene" viewBox="0 0 800 600" role="img" aria-label="Coloring picture: RJ the dog sitting under an apple tree at the ranch">
+  <!-- sky -->
+  <rect class="region" x="0" y="0" width="800" height="600"/>
+  <!-- sun -->
+  <circle class="region" cx="692" cy="78" r="40"/>
+  <path class="detail" d="M692 18 v-8 M692 138 v10 M632 78 h-12 M752 78 h12 M650 36 l-8 -8 M734 36 l8 -8 M650 120 l-8 8 M734 120 l8 8"/>
+  <!-- clouds -->
+  <path class="region" d="M120 108 a34 26 0 0 1 30 -26 a40 30 0 0 1 66 -8 a30 24 0 0 1 34 20 a26 20 0 0 1 -12 14 z"/>
+  <path class="region" d="M430 66 a26 20 0 0 1 24 -18 a32 24 0 0 1 52 -4 a24 18 0 0 1 24 18 a20 16 0 0 1 -10 10 z"/>
+  <!-- back hills -->
+  <path class="region" d="M0 300 Q 160 236 340 282 T 800 268 V 600 H 0 Z"/>
+  <!-- barn -->
+  <path class="region" d="M64 402 V 322 H 196 V 402 Z"/>
+  <path class="region" d="M48 326 L130 272 L212 326 Z"/>
+  <path class="region" d="M106 402 V 352 H 154 V 402 Z"/>
+  <path class="detail" d="M106 352 L154 402 M154 352 L106 402"/>
+  <!-- ground -->
+  <path class="region" d="M0 402 Q 260 372 520 394 T 800 388 V 600 H 0 Z"/>
+  <!-- fence -->
+  <path class="region" d="M236 420 h330 v16 h-330 z M236 458 h330 v16 h-330 z"/>
+  <path class="region" d="M252 402 h18 v96 h-18 z M386 402 h18 v96 h-18 z M520 402 h18 v96 h-18 z"/>
+  <!-- tree trunk -->
+  <path class="region" d="M616 470 C 622 420 620 388 606 356 L 640 356 C 628 392 630 424 638 470 Z"/>
+  <!-- tree canopy -->
+  <path class="region" d="M548 356 a58 48 0 0 1 12 -86 a66 54 0 0 1 96 -22 a58 48 0 0 1 62 40 a52 44 0 0 1 -18 68 z"/>
+  <!-- apples -->
+  <circle class="region" cx="586" cy="300" r="13"/>
+  <circle class="region" cx="648" cy="272" r="13"/>
+  <circle class="region" cx="694" cy="312" r="13"/>
+  <circle class="region" cx="622" cy="336" r="13"/>
+  <circle class="region" cx="676" cy="352" r="13"/>
+  <!-- RJ: tail -->
+  <path class="region" d="M300 512 C 250 516 224 492 232 466 C 238 448 262 448 268 464 C 274 480 282 492 306 494 Z"/>
+  <!-- RJ: body (sitting) -->
+  <path class="region" d="M318 522 C 300 470 306 420 336 396 C 356 380 396 380 416 398 C 444 422 450 472 434 522 C 420 534 334 534 318 522 Z"/>
+  <!-- RJ: front legs and paws -->
+  <path class="region" d="M352 470 h26 v52 h-26 z"/>
+  <path class="region" d="M394 470 h26 v52 h-26 z"/>
+  <ellipse class="region" cx="362" cy="528" rx="24" ry="11"/>
+  <ellipse class="region" cx="414" cy="528" rx="24" ry="11"/>
+  <!-- RJ: head -->
+  <path class="region" d="M332 330 a54 50 0 0 1 108 0 a54 50 0 0 1 -108 0 Z"/>
+  <!-- RJ: floppy ear -->
+  <path class="region" d="M336 306 C 312 310 304 344 316 372 C 324 390 344 388 348 368 C 350 348 346 322 336 306 Z"/>
+  <!-- RJ: snout -->
+  <ellipse class="region" cx="398" cy="344" rx="30" ry="22"/>
+  <ellipse class="region" cx="402" cy="334" rx="12" ry="8"/>
+  <!-- RJ: collar -->
+  <path class="region" d="M340 386 C 366 400 406 400 432 386 L 436 404 C 408 418 364 418 336 404 Z"/>
+  <!-- details: eye, smile, grass -->
+  <circle class="detail-fill" cx="368" cy="322" r="6"/>
+  <path class="detail" d="M388 356 q10 8 22 2 M120 540 q4 -14 10 0 M126 540 q8 -18 12 -2 M700 540 q4 -14 10 0 M706 540 q8 -18 12 -2 M60 470 q4 -14 10 0"/>
+  <!-- flowers -->
+  <circle class="region" cx="160" cy="522" r="10"/>
+  <circle class="region" cx="664" cy="500" r="10"/>
+  <circle class="region" cx="726" cy="548" r="10"/>
+</svg>
+</div>
+
+<div class="palette" id="palette" aria-label="Colors"></div>
+<div class="row"><button class="act" id="reset" type="button">Start over</button></div>
+
+<div class="feedback">
+  <p style="margin:0">Did your young artist color RJ?<br>
+  Tell us how it went on <a href="https://www.facebook.com/rj.s.happy.cow.ranch">RJ's Happy Cow Ranch on Facebook</a> — what worked, what didn't, and whether we should make more pages like this one.</p>
+</div>
+
+<footer>
+  <p><a href="abc-book.html">Read Learning with RJ — My ABC Book</a> · <a href="rj.html">RJ's Advent Calendar</a> · <a href="index.html">Front page</a></p>
+  <p>© 2026 RJ's Happy Cow Ranch</p>
+</footer>
+
+<script>
+  var colors = ['#e23b2e','#f07f13','#f7c948','#3d9b4f','#57b7e8','#2b50c8',
+                '#8b4fc8','#f27fa5','#7a4a21','#2b2b2b','#9aa3ad','#ffffff'];
+  var current = colors[0];
+  var pal = document.getElementById('palette');
+  colors.forEach(function(c, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'swatch' + (i === 0 ? ' sel' : '');
+    b.style.background = c; b.setAttribute('aria-label', 'Color ' + c);
+    b.addEventListener('click', function(){
+      current = c;
+      pal.querySelectorAll('.swatch').forEach(function(s){ s.classList.remove('sel'); });
+      b.classList.add('sel');
+    });
+    pal.appendChild(b);
+  });
+  document.querySelectorAll('.region').forEach(function(r){
+    r.addEventListener('click', function(){ r.style.fill = current; });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    document.querySelectorAll('.region').forEach(function(r){ r.style.fill = '#ffffff'; });
+  });
+</script>
+</body>
+</html>
