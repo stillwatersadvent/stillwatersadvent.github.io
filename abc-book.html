@@ -106,7 +106,7 @@
 
 <div class="controls">
   <button id="prevBtn" type="button">&#8592; Back</button>
-  <div class="page-count" id="pageCount">Page 1 of 54</div>
+  <div class="page-count" id="pageCount">Page 1 of 56</div>
   <button id="nextBtn" type="button">Next &#8594;</button>
 </div>
 <div class="hint">Tap the page, swipe, or use the buttons to turn the page.</div>
@@ -124,21 +124,26 @@
 </footer>
 
 <script>
-  var TOTAL = 54;
+  var TOTAL = 56;
   var current = 1;
   var busy = false;
-  var top = document.getElementById('imgTop');
+  var topImg = document.getElementById('imgTop');
   var under = document.getElementById('imgUnder');
   var count = document.getElementById('pageCount');
   var prevBtn = document.getElementById('prevBtn');
   var nextBtn = document.getElementById('nextBtn');
   var frame = document.getElementById('frame');
 
-  function src(n) { return 'abc/page-' + (n < 10 ? '0' + n : n) + '.jpg'; }
+  function src(n) {
+    if (n === 1) { return 'abc/cover-front.jpg'; }
+    if (n === TOTAL) { return 'abc/cover-back.jpg'; }
+    var m = n - 1;
+    return 'abc/page-' + (m < 10 ? '0' + m : m) + '.jpg';
+  }
   function preload(n) { if (n >= 1 && n <= TOTAL) { var i = new Image(); i.src = src(n); } }
 
   function render() {
-    top.src = src(current);
+    topImg.src = src(current);
     count.textContent = 'Page ' + current + ' of ' + TOTAL;
     prevBtn.disabled = (current <= 1);
     nextBtn.disabled = (current >= TOTAL);
@@ -151,19 +156,19 @@
     if (target < 1 || target > TOTAL) return;
     busy = true;
     under.src = src(target);
-    top.classList.remove('flipping-in');
-    void top.offsetWidth;
-    top.classList.add('flipping-out');
+    topImg.classList.remove('flipping-in');
+    void topImg.offsetWidth;
+    topImg.classList.add('flipping-out');
     setTimeout(function () {
       current = target;
-      top.classList.remove('flipping-out');
-      top.src = src(current);
+      topImg.classList.remove('flipping-out');
+      topImg.src = src(current);
       count.textContent = 'Page ' + current + ' of ' + TOTAL;
       prevBtn.disabled = (current <= 1);
       nextBtn.disabled = (current >= TOTAL);
       preload(current + 1); preload(current + 2); preload(current - 1);
-      top.classList.add('flipping-in');
-      setTimeout(function () { top.classList.remove('flipping-in'); busy = false; }, 390);
+      topImg.classList.add('flipping-in');
+      setTimeout(function () { topImg.classList.remove('flipping-in'); busy = false; }, 390);
     }, 385);
   }
 
