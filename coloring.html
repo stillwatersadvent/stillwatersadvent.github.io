@@ -50,9 +50,23 @@
   .feedback a{ color:var(--red); font-weight:bold; }
   footer{ padding:8px 12px 26px; font-size:.95rem; }
   footer a{ color:var(--ink); }
+
+  .sitenav { background: #1e4630; padding: 8px 10px; text-align: center; }
+  .sitenav a { display: inline-block; color: #f7f1de; text-decoration: none; padding: 12px 13px; margin: 2px 1px; font-size: 16px; line-height: 1.2; border-radius: 6px; }
+  .sitenav a:hover { background: rgba(247, 241, 222, .14); }
+  .sitenav a.sitenav-active { font-weight: bold; text-decoration: underline; text-underline-offset: 4px; background: rgba(247, 241, 222, .18); }
 </style>
 </head>
 <body>
+<nav class="sitenav" aria-label="Site menu">
+  <a href="index.html">Home</a>
+  <a href="still-waters.html">Still Waters</a>
+  <a href="rj.html">RJ's Advent</a>
+  <a href="tree.html">The Tree</a>
+  <a href="abc-book.html">ABC Book</a>
+  <a href="coloring.html" class="sitenav-active" aria-current="page">Color with RJ</a>
+</nav>
+
 <header>
   <h1>Color with RJ</h1>
   <p class="sub">Pick a picture, pick a color, then tap a part of the picture to fill it.</p>
