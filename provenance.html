@@ -54,7 +54,7 @@
 
       <section class="card">
         <h2>What this page is</h2>
-        <p>This is the origin ledger for everything published on this site — every picture, page, and piece of artwork we use, with its source and its license recorded beside it. No page on the site requires attribution, but the paper trail is kept anyway, so the origin of anything here can be checked and proven whenever it needs to be. If anyone ever asks where something came from, this page is the answer.</p>
+        <p>This is the origin ledger for everything published on this site — every picture, page, and piece of artwork we use, with its source and its license recorded beside it. No page on the site requires attribution, but the paper trail is kept anyway, so the origin of anything here can be checked and proven whenever it needs to be. If anyone ever asks where something came from, this page is the answer. The same rule covers code as well as art: anytime we borrow anything — a snippet, a library, a whole code base — the credit goes on this page.</p>
       </section>
 
       <section class="card">
@@ -263,6 +263,45 @@
           <span class="when">PD / CC0 · verified 2026-12-03 (Getty, YCBA, LACMA, NARA 2026-12-04)</span>
         </div>
         <p style="margin-top:10px; color:#6b5847;">Checked and not used, because their terms are not public domain: Rawpixel's "Public Domain" collection (its downloads carry platform license tiers), Pixabay, Pexels, and Unsplash (custom licenses that bar standalone and merchandise use). The same vintage works are available clean from the originating museums on the shelf above.</p>
+      </section>
+
+      <section class="card">
+        <h2>Code, snippets &amp; code bases</h2>
+        <p>Anytime we borrow anything — a snippet, a library, a code base — the credit goes on this page: what it is, where it came from, and the license it travels under. Credit attaches to the whole borrowed work, not to each piece taken from it: one entry per work, covering everything we use from it, the way you credit a library once rather than naming its author again for every function. Scouted candidates are only claims until they are verified and adopted — a work is credited here when we take it up, not while it is still being looked at.</p>
+        <p>The coding library's shelf is kept under its own stated rules: POSIX first (sh for scripts, C99 + POSIX APIs for C, Python standard library only for tools), feature-detect rather than assume, and legacy tools are first-class citizens — the old toolbox is often the one that still runs everywhere.</p>
+        <div class="orn">
+          <span class="what"><strong>glibc 2.44</strong> — the GNU C library, held as source on the coding library's libc shelf: the portability reference our C code is measured against. Downloaded from its official home, ftp.gnu.org, on 2026-12-03; checksum recorded in the shelf's MANIFEST.sha256.</span>
+          <span class="when">License not recorded — see source · in use</span>
+        </div>
+        <div class="orn">
+          <span class="what"><strong>musl 1.2.6</strong> — the musl C library, held as source on the same shelf: the strict, small libc our portable code is checked against. Downloaded from musl.libc.org on 2026-12-03; checksum in the shelf manifest.</span>
+          <span class="when">License not recorded — see source · in use</span>
+        </div>
+        <div class="orn">
+          <span class="what"><strong>uClibc-ng 1.0.60</strong> — the embedded C library, held as source on the same shelf for the small-systems end of the portability range. Downloaded from uclibc-ng.org on 2026-12-03; checksum in the shelf manifest.</span>
+          <span class="when">License not recorded — see source · in use</span>
+        </div>
+        <div class="orn">
+          <span class="what"><strong>newlib 4.6.0</strong> — the newlib C library, held as source on the same shelf for bare-metal and embedded reference. Downloaded from sourceware.org on 2026-12-03; checksum in the shelf manifest.</span>
+          <span class="when">License not recorded — see source · in use</span>
+        </div>
+        <div class="orn">
+          <span class="what"><strong>DOSBox Staging 0.83.1</strong> — the DOS emulator our shed's DOS lane runs on: the banked DOS software below mounts and runs in it. Taken from its GitHub release and verified running on our bench (headless) on 2026-12-03.</span>
+          <span class="when">GPL · in use</span>
+        </div>
+        <div class="orn">
+          <span class="what"><strong>DOS Power Tools (1988)</strong> — "DOS Power Tools: Techniques, Tricks, and Utilities" by Paul Somerson (PC Magazine), Bantam Books, 1988. The book's companion disk — 200+ utilities with their batch-file techniques — is banked in the shed as a disk image (Internet Archive item "dos-power-tools-over-200-useful-utilities-for-your-pc-1988"; 230 files, dated 06/01/1988) and mounts in DOSBox Staging.</span>
+          <span class="when">License not recorded — see source · archived reference</span>
+        </div>
+        <div class="orn">
+          <span class="what"><strong>Ollama</strong> — the local model runner behind the bench's small test brain: it serves the models below on our own machine, where they do first-pass reading and digest work. Its own component licenses travel with the distribution.</span>
+          <span class="when">License as recorded upstream · in use</span>
+        </div>
+        <div class="orn">
+          <span class="what"><strong>Qwen2.5 1.5B &amp; Qwen2.5-Coder 1.5B</strong> — the bench brain's two models, run locally through Ollama as first-pass readers and summarizers. Everything they produce is treated as a claim until a person or a checker verifies it.</span>
+          <span class="when">Apache license · in use</span>
+        </div>
+        <p style="margin-top:10px; color:#6b5847;">On file but not yet borrowed: the server-watch survey and the Slackware 8.1 trawl (both 2026-12-04) are scout claims — candidates read at their own sources (AIDE, Monit, rsnapshot, netpipes, lsof, and their kin), not yet verified or adopted. Under the rule above they earn an entry here only when one of them is actually taken up.</p>
       </section>
 
       <section class="card">
