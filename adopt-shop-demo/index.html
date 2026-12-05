@@ -291,6 +291,8 @@
         </div>
       </div>
 
+      <p class="backroom-link hidden" style="text-align:center;"><button class="btn ghost small" onclick="showView('backroom')">Back to the back room →</button></p>
+
       <!-- GET THE APP: home-screen shortcut instructions -->
       <div class="panel" id="getAppPanel">
         <h2 style="margin-top:0;">📱 Get the app</h2>
@@ -339,6 +341,7 @@
     <!-- ============ VIEW: WHAT THIS SHOP DOES (functions list) ============ -->
     <section id="view-functions" class="hidden">
       <div class="panel">
+        <p style="margin:0 0 .6rem;"><button class="btn ghost small" onclick="showView('home')">← Back to the front</button></p>
         <h2 style="margin-top:0;">What this shop does</h2>
         <p class="note" style="margin-top:0;">Every function, in plain words. Everything below works in this demonstration.</p>
 
@@ -373,6 +376,8 @@
     <!-- ============ VIEW: DOG DECK ============ -->
     <section id="view-deck" class="hidden">
       <div class="panel">
+        <p style="margin:0 0 .6rem;"><button class="btn ghost small" onclick="showView('home')">← Back to the front</button>
+        <button class="btn ghost small backroom-link hidden" onclick="showView('backroom')">Back to the back room →</button></p>
         <h2 style="margin-top:0;">The Dogs</h2>
         <p class="note" style="margin-top:0;">Longest-waiting dogs are spotlighted first, seniors are lifted,
         and an <strong>URGENT</strong> dog stands at the very front. Filters and search still reach every dog equally.</p>
@@ -385,6 +390,9 @@
           <strong>click any dog</strong> to open her full page. If you put a dog in from the back room,
           she's in this deck now — go find her.</p>
         </div>
+
+        <!-- cycle banner: a completed application rests here, on the deck -->
+        <div class="guide hidden" id="deckBanner"></div>
 
         <div class="filters">
           <label>Search <input type="text" id="fSearch" placeholder="name or breed…" oninput="applyFilters()"></label>
@@ -419,6 +427,8 @@
 
     <!-- ============ VIEW: DOG PROFILE ============ -->
     <section id="view-profile" class="hidden">
+      <p style="margin:0 0 .6rem;"><button class="btn ghost small" onclick="showView('deck')">← Back to the deck</button>
+      <button class="btn ghost small backroom-link hidden" onclick="showView('backroom')">Back to the back room →</button></p>
       <div class="panel" id="profilePanel"></div>
       <p><button class="btn ghost small" onclick="showView('deck')">← Back to the deck</button></p>
     </section>
@@ -430,7 +440,7 @@
         <p class="note">Demonstration form. In the real shop, this application goes straight to the
         shelter that holds the dog — they do their own screening and have the final say.
         The Adopt Shop just gets you the traffic.</p>
-        <form onsubmit="submitApplication(event)">
+        <form id="applyForm" onsubmit="submitApplication(event)">
           <div class="row"><label for="aName">Your name</label><input type="text" id="aName" required></div>
           <div class="row"><label for="aContact">Phone or email</label><input type="text" id="aContact" required></div>
           <div class="row"><label for="aMsg">Anything the shelter should know</label>
@@ -440,6 +450,7 @@
         <div id="applyDone" class="hidden" style="margin-top:1rem;">
           <p><strong>Application sent — in the demo.</strong> In the real shop it would now be in the
           holding shelter's hands, attached to this dog's own record.</p>
+          <p><button class="btn secondary small" onclick="showView(state.role ? 'backroom' : 'login')">See where it landed — the shelter's Inbox →</button></p>
         </div>
         <p style="margin-top:1rem;"><button class="btn ghost small" onclick="showView('profile')">← Back to the dog</button></p>
       </div>
@@ -518,9 +529,11 @@
         <div id="volDone" class="hidden">
           <p><strong>You're in.</strong> One click, done — that's the whole verification.
           Shelters in your counties can now find you by hour and by task.</p>
+          <p>Want to see where this signup just went? <button class="btn secondary small" onclick="showView(state.role ? 'backroom' : 'login')">Find it in the shelter's Inbox →</button></p>
         </div>
         <div id="volKilled" class="hidden">
           <p><strong>Signup discarded.</strong> One "no" and it dies — nothing was saved.</p>
+          <p><button class="btn secondary small" onclick="resetVolunteer()">Start the form over</button></p>
         </div>
         <p style="margin-top:1rem;"><button class="btn ghost small" onclick="showView('home')">← Back to the front</button></p>
       </div>
@@ -529,6 +542,7 @@
     <!-- ============ VIEW: LOGIN ============ -->
     <section id="view-login" class="hidden">
       <div class="panel">
+        <p style="margin:0 0 .6rem;"><button class="btn ghost small" onclick="showView('home')">← Back to the front</button></p>
         <h2 style="margin-top:0;">Partner login</h2>
         <p class="note" style="margin-top:0;">The public never needs an account. This door is for the
         shelters, rescues, vets, and transports on the roster.</p>
@@ -736,6 +750,10 @@
         Try both — sign out and come back as the other hat.</p>
       </div>
 
+      <p style="margin:0 0 .6rem;">
+        <button class="btn ghost small" onclick="showView('backroom')">← Back to the back room</button>
+        <button class="btn ghost small" onclick="showView('home')">Front page</button>
+      </p>
       <p class="note" id="transportRoleNote"></p>
       <div id="transportRuns"></div>
       <p>
@@ -974,6 +992,8 @@ const VIEWS = ["home","functions","deck","profile","apply","volunteer","login","
 function showView(name){
   VIEWS.forEach(v => $("view-" + v).classList.toggle("hidden", v !== name));
   window.scrollTo(0, 0);
+  /* "Back to the back room" shortcuts only make sense while she's signed in. */
+  document.querySelectorAll(".backroom-link").forEach(el => el.classList.toggle("hidden", !state.role));
   if(name === "deck"){
     applyFilters();
     if(state.addedDogId){ state.guide.g4 = true; renderGuide(); }
@@ -984,6 +1004,12 @@ function showView(name){
     renderGuide();
   }
   if(name === "home" && state.guide.g8){ state.guide.g9 = true; renderGuide(); }
+  if(name === "volunteer" &&
+     (!$("volDone").classList.contains("hidden") || !$("volKilled").classList.contains("hidden"))){
+    /* She finished (or discarded) a signup earlier — bring the form back so
+       coming back to this door never strands her on a dead confirmation. */
+    resetVolunteer();
+  }
 }
 
 /* ---------------- the deck ---------------- */
@@ -1077,6 +1103,8 @@ function startApplication(){
   const d = dogById(state.profileId); if(!d) return;
   $("applyDogName").textContent = "— " + d.name;
   $("applyDone").classList.add("hidden");
+  $("applyForm").reset();
+  hideDeckBanner();
   showView("apply");
 }
 function submitApplication(ev){
@@ -1087,8 +1115,21 @@ function submitApplication(ev){
     body:"From " + ($("aName").value || "a visitor") + " (demo): sent from " + (d ? d.name : "the dog") +
          "'s page on the public side. In the real shop it arrives attached to her own record.",
     when:"Just now", mine:true});
-  $("applyDone").classList.remove("hidden");
+  $("applyForm").reset();
+  /* Leaf's cycle rule: a completed cycle rests back on the section she was
+     browsing — the deck — never back inside the dog she just applied for.
+     The confirmation rides along as a banner on the deck, and the Inbox
+     shortcut rides with it. Back from the deck follows the normal hierarchy. */
+  $("deckBanner").innerHTML =
+    '<span class="g-title">✓ Application sent — in the demo</span>' +
+    '<p style="margin:.2rem 0;">Your application for <strong>' + esc(d ? d.name : "the dog") + '</strong> is on its way to ' +
+    esc(d ? d.org : "the shelter") + ' — in the real shop it lands in their Inbox, attached to her own record.</p>' +
+    '<p style="margin:.2rem 0;"><button class="btn secondary small" onclick="showView(state.role ? \'backroom\' : \'login\')">See where it landed — the shelter\'s Inbox →</button> ' +
+    '<button class="btn ghost small" onclick="hideDeckBanner()">Keep browsing</button></p>';
+  $("deckBanner").classList.remove("hidden");
+  showView("deck");
 }
+function hideDeckBanner(){ $("deckBanner").classList.add("hidden"); }
 
 /* ---------------- volunteer signup + the one-question email ---------------- */
 function submitVolunteer(ev){
@@ -1114,6 +1155,19 @@ function volAnswer(yes){
   } else {
     $("volKilled").classList.remove("hidden");
   }
+  /* Leaf's cycle rule: the verification answer completes the cycle, and the
+     resting place is this page — the form wiped fresh and available again
+     right here under the confirmation, the Inbox shortcut offered in it,
+     and Back still goes to the face page. Never a dead confirmation. */
+  $("volForm").reset();
+  $("volForm").classList.remove("hidden");
+  (yes ? $("volDone") : $("volKilled")).scrollIntoView({block:"center"});
+}
+function resetVolunteer(){
+  $("volVerify").classList.add("hidden");
+  $("volDone").classList.add("hidden");
+  $("volKilled").classList.add("hidden");
+  $("volForm").classList.remove("hidden");
 }
 
 /* ---------------- login & roles ---------------- */
@@ -1164,7 +1218,9 @@ function renderBackroom(){
   const caps = CAPS[state.role];
   $("roleBar").innerHTML =
     '<span><strong>Signed in as ' + esc(state.user) + '</strong> · ' + caps.label + ' · ' + esc(ORG_BY_ROLE[state.role]) + '</span>' +
-    '<span class="note">' + esc(caps.desc) + '</span>';
+    '<span class="note">' + esc(caps.desc) + '</span>' +
+    '<span><button class="btn ghost small" onclick="showView(\'home\')">Front page</button> ' +
+    '<button class="btn ghost small" onclick="signOut()">Sign out</button></span>';
   /* org profile */
   $("orgCard").innerHTML =
     '<dl class="factlist">' +
@@ -1193,8 +1249,11 @@ function addPerson(ev){
   if(!CAPS[state.role].canRoster) return;
   const name = $("pName").value.trim(); if(!name) return;
   ROSTER.push({name:name, role:$("pRole").value});
-  $("pName").value = "";
+  /* Leaf's cycle rule: the save rests on the roster page with the whole form
+     wiped fresh — ready for the next person, never an edit of the one just added. */
+  $("addPersonForm").reset();
   renderRoster();
+  $("addPersonNote").textContent = name + " is on your roster — see the list just above.";
   state.guide.g2 = true; renderGuide();
 }
 function renderInbox(){
@@ -1279,6 +1338,14 @@ function addDog(ev){
   $("addDogDoneText").textContent = name + " is in the shop — QR minted, profile live. ";
   $("addDogDone").classList.remove("hidden");
   $("addDogNote").textContent = "";
+  /* Leaf's cycle rule: Save completes the cycle and rests back on the intake
+     page itself — form wiped fresh, ready for the next dog. Nothing routes
+     her into the dog she just added; the deck link on the confirmation is
+     there if she wants it, and this page's way back is the back room. */
+  $("addDogForm").reset();
+  $("snapMsg").textContent = "";
+  state.pendingPhotoURL = null;
+  $("addDogDone").scrollIntoView({block:"center"});
 }
 
 /* ---------------- transportation: the dispatch board ----------------
